@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="checkout-page">
+    <section class="checkout-container">
+      <div class="checkout-card billing-card">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Checkout</p>
+            <h1>Complete your purchase</h1>
+          </div>
+          <span class="status-tag">Secure payment</span>
+        </div>
+
+        <form id="checkout-form" class="checkout-form" novalidate>
+          <div class="form-section">
+            <h2>Shipping details</h2>
+            <div class="grid-2">
+              <label>
+                Full name
+                <input type="text" name="fullName" placeholder="Jane Doe" required />
+              </label>
+              <label>
+                Email address
+                <input type="email" name="email" placeholder="jane@example.com" required />
+              </label>
+            </div>
+            <label>
+              Street address
+              <input type="text" name="address" placeholder="123 Maple Street" required />
+            </label>
+            <div class="grid-3">
+              <label>
+                City
+                <input type="text" name="city" placeholder="New York" required />
+              </label>
+              <label>
+                State / Region
+                <input type="text" name="state" placeholder="NY" required />
+              </label>
+              <label>
+                ZIP code
+                <input type="text" name="zip" placeholder="10001" required />
+              </label>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h2>Payment</h2>
+            <div class="payment-options">
+              <label class="radio-card">
+                <input type="radio" name="paymentMethod" value="credit" checked />
+                <span>
+                  <strong>Credit card</strong>
+                  <small>Visa, Mastercard, Amex</small>
+                </span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="paymentMethod" value="paypal" />
+                <span>
+                  <strong>PayPal</strong>
+                  <small>Fast checkout</small>
+                </span>
+              </label>
+            </div>
+
+            <div class="grid-2">
+              <label>
+                Card number
+                <input type="text" name="cardNumber" inputmode="numeric" pattern="[0-9 ]*" placeholder="1234 5678 9012 3456" required />
+              </label>
+              <label>
+                Name on card
+                <input type="text" name="cardName" placeholder="Jane Doe" required />
+              </label>
+            </div>
+            <div class="grid-3 small-grid">
+              <label>
+                Expiry
+                <input type="text" name="expiry" placeholder="MM/YY" required />
+              </label>
+              <label>
+                CVC
+                <input type="text" name="cvc" placeholder="123" required />
+              </label>
+              <label>
+                Phone
+                <input type="tel" name="phone" placeholder="(555) 123-4567" />
+              </label>
+            </div>
+          </div>
+
+          <div class="form-section coupon-section">
+            <label class="coupon-label">
+              <span>Coupon code</span>
+              <div class="coupon-input-row">
+                <input type="text" name="coupon" placeholder="SAVE10" />
+                <button type="button" id="apply-coupon">Apply</button>
+              </div>
+            </label>
+            <p id="coupon-feedback" class="feedback">Use code SAVE10 for 10% off.</p>
+          </div>
+
+          <button type="submit" class="submit-button">Place order</button>
+        </form>
+      </div>
+
+      <aside class="checkout-card summary-card">
+        <div class="summary-header">
+          <p class="eyebrow">Order summary</p>
+          <h2>Items in cart</h2>
+        </div>
+
+        <div class="item-list">
+          <div class="item-row">
+            <div>
+              <p class="item-name">Wireless headphones</p>
+              <p class="item-meta">Black · 1 unit</p>
+            </div>
+            <p class="item-price">$89.99</p>
+          </div>
+          <div class="item-row">
+            <div>
+              <p class="item-name">Protective case</p>
+              <p class="item-meta">Gray · 1 unit</p>
+            </div>
+            <p class="item-price">$14.99</p>
+          </div>
+        </div>
+
+        <div class="summary-breakdown">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span>$104.98</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span>$5.00</span>
+          </div>
+          <div class="summary-row discount-row">
+            <span>Discount</span>
+            <span id="discount-amount">$0.00</span>
+          </div>
+          <div class="summary-row total-row">
+            <strong>Total</strong>
+            <strong id="total-amount">$109.98</strong>
+          </div>
+        </div>
+
+        <div class="secure-note">
+          <span>🔒</span>
+          <p>All payments are encrypted and securely processed.</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="script.js"></script>
+</body>
+</html>
